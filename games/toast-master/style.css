@@ -1,0 +1,124 @@
+
+
+/* V002: layered 3D-style cartoon, slot-anchored animation and visual-only feedback. */
+.scene{max-height:270px;margin-top:0;width:100%;overflow:visible}.stage{min-height:0;background:#f7d8ac}.wall{background:radial-gradient(ellipse at 38% 8%,#fff5d5 0,#e9cc9e 75%,#d7ad78 100%)}.counter{height:20%;background:linear-gradient(180deg,#d9af7c,#ba8152);border-top:5px solid #f6dbb2}.stage-label{display:none}.display{margin:12px 0 0;min-width:145px}.stage-bottom{min-height:0;margin:0 0 5px}.stage-bottom:empty{display:none}.bread{transform:translateY(127px);transform-origin:0 0}.stage[data-state=idle] .bread{transform:translateY(-5px)}.stage[data-state=visible] .bread,.stage[data-state=hidden] .bread{transform:translateY(127px)}.stage[data-state=early] .bread,.stage[data-state=perfect] .bread,.stage[data-state=late] .bread,.stage[data-state=burnt] .bread{animation:slot-pop .72s cubic-bezier(.15,.75,.22,1) both}.stage[data-state=early] .crust{fill:#dab480}.stage[data-state=early] .crumb{fill:#fff1cf}.stage[data-state=late] .crumb{fill:#b36b37}.stage[data-state=late] .crust{fill:#824721}.stage[data-state=burnt] .crumb{fill:#383438}.stage[data-state=burnt] .crust{fill:#201e22;stroke:#342a29}.stage[data-state=burnt] .breadface{stroke:#d9bd92}.stage .face{opacity:1}.stage .sadface{opacity:0}.stage[data-outcome=fail] .face{opacity:0}.stage[data-outcome=fail] .sadface{opacity:1}.stage[data-outcome=pass] .face{opacity:1}.stage[data-outcome=pass] .sadface{opacity:0}.stage[data-state=burnt] .smoke{animation:smoke 1.65s .22s ease-out infinite}.stage[data-state=burnt] .smoke2{animation-delay:.75s}.status{position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.controls{margin-top:12px}.result{margin-top:12px}.result p{font-size:13px;font-weight:750}.result[hidden]{display:none!important}.stage[data-state=hidden] .display{color:#c9ff80}.stage[data-outcome=pass] .display{border-color:#81aa89}.stage[data-outcome=fail] .display{border-color:#b98c78}@keyframes slot-pop{0%{transform:translateY(127px)}52%{transform:translateY(-21px)}78%{transform:translateY(4px)}100%{transform:translateY(-3px)}}@media(max-width:420px){.scene{max-height:240px}.display{margin-top:9px}.action{min-height:56px}.stage-bottom{margin-bottom:3px}}@media(prefers-reduced-motion:reduce){.stage[data-state=early] .bread,.stage[data-state=perfect] .bread,.stage[data-state=late] .bread,.stage[data-state=burnt] .bread{transform:translateY(-3px)}}
+.hint{font-size:12px;text-align:center;color:var(--muted);margin:10px 4px 0;}
+
+
+
+/* V005: shaded 3-D-style enamel, two anatomically aligned gloves, and comic result animations. */
+.scene{max-height:300px;overflow:visible}.stage{background:#efd6ad}.wall{background:radial-gradient(ellipse at 30% 5%,#fffaf0 0,#f6dfbd 55%,#d1a878 100%)}.wall:after{background-size:61px 48px;opacity:.5}.counter{background:linear-gradient(180deg,#e7bd87 0,#c18e57 30%,#ac7546 100%);height:19%;border-top:5px solid #fff0cf}.character{transform-origin:222px 281px}.gesture-arm,.gesture-glove{animation:none!important;transform:none}.pose-up,.pose-down,.bread-unhappy{visibility:hidden}.stage[data-state=burnt] .bread-happy{visibility:hidden}.stage[data-state=burnt] .bread-unhappy{visibility:visible}.stage[data-state=burnt] .toast-pores{opacity:.55}.stage[data-state=burnt] .toast-depth{fill:#151619}.stage[data-state=early] .toast-depth{fill:#d1a66e}.stage[data-state=late] .toast-depth{fill:#8a4c26}.stage[data-state=burnt] .bread{animation:comic-burn .9s cubic-bezier(.15,.7,.2,1) both}.stage[data-state=perfect] .bread{animation:comic-pop .88s cubic-bezier(.15,.75,.22,1) both}.stage[data-state=early] .bread,.stage[data-state=late] .bread{animation:comic-pop .76s cubic-bezier(.15,.75,.22,1) both}.stage[data-outcome=pass] .character{animation:happy-hop .86s .07s ease both}.stage[data-outcome=fail] .character{animation:embarrassed .68s .1s ease both}.stage[data-state=burnt] .scene{animation:none}.stage[data-state=burnt] .smoke{animation:smoke 1.65s .22s ease-out infinite;transform-origin:220px 105px}.stage[data-state=burnt] .smoke2{animation-delay:.75s}.crumb-fx,.soot{opacity:0}.stage[data-outcome=pass] .crumb-fx{animation:crumbs .95s .16s ease-out both;transform-origin:210px 110px}.stage[data-state=burnt] .soot{animation:soot .9s .2s ease-out both;transform-origin:220px 120px}.stage[data-state=perfect] .sparkles{animation:shine 1.6s .15s ease both}.stage[data-state=idle] .eyes{transform-origin:194px 201px;animation:blink 5s infinite}.stage[data-state=burnt] .toast-inner{transform-origin:207px 125px;animation:toast-wobble .65s .3s ease both}
+@keyframes comic-pop{0%{transform:translateY(127px)}38%{transform:translateY(-28px)}64%{transform:translateY(10px)}82%{transform:translateY(-9px)}100%{transform:translateY(-3px)}}
+@keyframes comic-burn{0%{transform:translateY(127px)}42%{transform:translateY(-30px)}65%{transform:translateY(9px)}100%{transform:translateY(-3px)}}
+@keyframes happy-hop{0%,100%{transform:translateY(0)}18%{transform:scale(1.025,.965)}40%{transform:translateY(-8px) scale(.99,1.02)}72%{transform:scale(1.02,.985)}}
+@keyframes embarrassed{0%,100%{transform:rotate(0)}22%{transform:rotate(-2deg)}45%{transform:rotate(2deg)}68%{transform:rotate(-1.3deg)}}
+@keyframes toast-wobble{0%,100%{transform:rotate(0)}28%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}}
+@keyframes crumbs{0%{opacity:0;transform:scale(.3)}24%{opacity:1}100%{opacity:0;transform:translateY(-28px) scale(1.65)}}
+@keyframes soot{0%{opacity:0;transform:scale(.4)}20%{opacity:.9}100%{opacity:0;transform:translateY(-43px) scale(1.6)}}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.09)}}
+@media(max-width:420px){.scene{max-height:265px}}@media(prefers-reduced-motion:reduce){.stage[data-state=early] .bread,.stage[data-state=perfect] .bread,.stage[data-state=late] .bread,.stage[data-state=burnt] .bread{transform:translateY(-3px)}.stage[data-state=burnt] .smoke{opacity:.65}.stage[data-state=idle] .eyes{animation:none}.stage[data-state=perfect] .sparkles{opacity:1}}
+
+/* V008: toast is the expressive character; both V005 gloves stay in their resting pose. */
+.bread-frown{visibility:hidden}
+.stage[data-outcome=fail] .bread-happy{visibility:hidden}
+.stage[data-outcome=fail]:not([data-state=burnt]) .bread-frown{visibility:visible}
+.stage[data-state=burnt] .bread-frown{visibility:hidden}
+.stage[data-state=burnt][data-outcome=pass] .character{animation:embarrassed .68s .1s ease both}
+.stage[data-state=burnt] .crumb-fx{animation:none;opacity:0}
+.stage[data-outcome=fail]:not([data-state=burnt]) .toast-inner{transform-origin:207px 125px;animation:toast-wobble .65s .3s ease both}
+.stage[data-outcome=fail] .face{opacity:0}
+.stage[data-outcome=fail] .sadface{opacity:1}
+@media(prefers-reduced-motion:reduce){.stage[data-state=burnt][data-outcome=pass] .character,.stage[data-outcome=fail]:not([data-state=burnt]) .toast-inner{animation:none}}
+
+/* A visible, dark plume curls away from the toast's face. */
+.stage[data-state=burnt] .smoke{animation:smoke 1.7s .08s ease-out infinite;transform-origin:250px 62px}
+.stage[data-state=burnt] .smoke2{animation-delay:.72s}
+@keyframes smoke{0%{opacity:.42;transform:translate(0,7px) scale(.7)}25%{opacity:.98}65%{opacity:.82}100%{opacity:.28;transform:translate(30px,-21px) scale(1.13)}}
+@media(prefers-reduced-motion:reduce){.stage[data-state=burnt] .smoke{animation:none;opacity:.8}}
+
+/* V009: three distinct cartoon reactions, purely after result. Both gloves stay static. */
+.toast-wink{transform-origin:190px 78px}.toast-grin{transform-origin:208px 99px}
+.stage[data-outcome=pass]:not([data-state=burnt]) .bread{animation:v9-toast-pop .95s ease-out both}
+.stage[data-outcome=pass]:not([data-state=burnt]) .toast-inner{transform-origin:207px 153px;animation:v9-toast-party 1.65s .22s ease-in-out both}
+.stage[data-outcome=pass]:not([data-state=burnt]) .character{animation:v9-toaster-hop 1.45s ease both}
+.stage[data-outcome=pass]:not([data-state=burnt]) .toast-wink{animation:v9-wink .48s 1.1s ease both}
+.stage[data-outcome=pass]:not([data-state=burnt]) .toast-grin{animation:v9-grin .65s .85s ease both}
+.stage[data-outcome=pass]:not([data-state=burnt]) .comic-confetti{transform-origin:210px 110px;animation:v9-confetti 1.35s .35s ease-out both}
+.stage[data-outcome=fail]:not([data-state=burnt]) .bread{animation:v9-toast-flop 1.05s ease-out both}
+.stage[data-outcome=fail]:not([data-state=burnt]) .toast-inner{transform-origin:207px 150px;animation:v9-sulk 1.5s .48s ease both}
+.stage[data-outcome=fail]:not([data-state=burnt]) .character{animation:v9-sigh 1.7s ease both}
+.stage[data-outcome=fail]:not([data-state=burnt]) .toast-tears{animation:v9-tear 1.3s .8s ease-out both}
+.stage[data-state=burnt] .bread{animation:v9-toast-pop .95s ease-out both}
+.stage[data-state=burnt] .toast-inner{transform-origin:207px 150px;animation:v9-cough 1.65s .28s ease both}
+.stage[data-state=burnt][data-outcome] .character{animation:v9-panic 1.8s ease both}
+.stage[data-state=burnt] .face,.stage[data-state=burnt] .sadface{animation:v9-face-return 1.25s step-end both}
+.stage[data-state=burnt][data-outcome=pass] .face{opacity:1}.stage[data-state=burnt][data-outcome=pass] .sadface{animation:none;opacity:0}
+.stage[data-state=burnt][data-outcome=fail] .face{animation:none;opacity:0}.stage[data-state=burnt][data-outcome=fail] .sadface{opacity:1}
+.stage[data-state=burnt] .toaster-shock{animation:v9-shock 1.25s step-end both}
+.stage[data-state=burnt] .comic-panic{animation:v9-sweat 1.1s .35s ease-out both}
+@keyframes v9-toast-pop{0%{transform:translateY(127px)}24%{transform:translateY(-31px)}43%{transform:translateY(11px)}61%{transform:translateY(-16px)}78%{transform:translateY(2px)}100%{transform:translateY(-3px)}}
+@keyframes v9-toast-party{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(-6deg) scale(.93,1.08)}34%{transform:rotate(6deg) scale(1.07,.95)}52%{transform:rotate(-4deg) scale(.96,1.04)}72%{transform:rotate(3deg)} }
+@keyframes v9-toaster-hop{0%,100%{transform:translateY(0)}12%{transform:scale(1.04,.94)}28%{transform:translateY(-10px) scale(.985,1.035)}44%{transform:scale(1.04,.95)}62%{transform:translateY(-6px) scale(.995,1.02)}79%{transform:scale(1.015,.985)}}
+@keyframes v9-wink{0%,100%{transform:scaleY(1)}35%,65%{transform:scaleY(.10)}}
+@keyframes v9-grin{0%,100%{transform:scale(1)}48%{transform:scale(1.17,1.09)}}
+@keyframes v9-confetti{0%{opacity:0;transform:scale(.45)}25%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translateY(-12px) scale(1.25) rotate(6deg)}}
+@keyframes v9-toast-flop{0%{transform:translateY(127px)}26%{transform:translateY(-20px)}53%{transform:translateY(18px)}78%{transform:translateY(-7px)}100%{transform:translateY(-3px)}}
+@keyframes v9-sulk{0%,100%{transform:rotate(0) scale(1)}25%,60%{transform:rotate(-8deg) scale(1.045,.91)}80%{transform:rotate(-3deg)}}
+@keyframes v9-sigh{0%,100%{transform:scale(1)}30%,60%{transform:scale(1.035,.95)}}
+@keyframes v9-tear{0%{opacity:0;transform:translateY(-5px)}20%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translateY(23px)}}
+@keyframes v9-panic{0%,100%{transform:translateY(0) rotate(0)}12%{transform:scale(1.035,.95)}23%{transform:translateY(-9px) rotate(-2.8deg)}34%{transform:rotate(2.8deg)}47%{transform:rotate(-2.5deg)}59%{transform:rotate(1.7deg)}75%{transform:scale(1.025,.965)}}
+@keyframes v9-cough{0%,100%{transform:rotate(0) scale(1)}18%{transform:rotate(-8deg) scale(1.06,.92)}33%{transform:rotate(6deg) scale(.94,1.08)}48%{transform:rotate(-5deg) scale(1.035,.93)}65%{transform:rotate(4deg)}82%{transform:rotate(-2deg)}}
+@keyframes v9-shock{0%{opacity:1}100%{opacity:0}}
+@keyframes v9-face-return{0%{opacity:0}100%{opacity:1}}
+@keyframes v9-sweat{0%{opacity:0;transform:translateY(5px)}24%,70%{opacity:1}100%{opacity:0;transform:translateY(23px)}}
+@media(prefers-reduced-motion:reduce){.stage[data-outcome] .character,.stage[data-outcome] .toast-inner,.stage[data-outcome] .toast-wink,.stage[data-outcome] .toast-grin,.stage[data-outcome] .comic-confetti,.stage[data-outcome] .comic-panic,.stage[data-outcome] .toast-tears,.stage[data-state=burnt] .toaster-shock,.stage[data-state=burnt] .face,.stage[data-state=burnt] .sadface{animation:none!important}.stage[data-outcome=pass] .bread,.stage[data-outcome=fail] .bread{animation:none!important;transform:translateY(-3px)}.stage[data-state=visible] .bread,.stage[data-state=hidden] .bread{transform:translateY(127px)} }
+
+/* V012: kitchen scenery adds a small plant and the concealed countdown panel remains fully hidden when the timer disappears. */
+.kitchen-props{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;filter:saturate(.88)}
+.scene{position:relative;z-index:1}.display{position:relative;z-index:2}
+.stage:not([data-state="idle"]):not([data-state="visible"]) .display{visibility:hidden;opacity:0;pointer-events:none}
+
+
+/* V024: twelve post-result sequences; motion of individual expressions, no cues during countdown. */
+#stage .tm24-fx{opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center}
+#stage .tm24-mouth{opacity:0;pointer-events:none}
+#stage[data-comedy=perfect][data-variant="1"] .toast-inner{animation:tm24-shimmy 1.5s .35s ease both}
+#stage[data-comedy=perfect][data-variant="1"] .character{animation:tm24-dance 1.8s ease both}
+#stage[data-comedy=perfect][data-variant="1"] .eyes{transform-origin:194px 200px;animation:tm24-blink .48s .65s 2}
+#stage[data-comedy=perfect][data-variant="2"] .character{animation:tm24-doublehop 1.8s ease both}
+#stage[data-comedy=perfect][data-variant="2"] .toast-inner{animation:tm24-proud 1.6s .35s both}
+#stage[data-comedy=perfect][data-variant="2"] .tm24-stars{animation:tm24-float 1.5s .5s both}
+#stage[data-comedy=close][data-variant="0"] .character{animation:tm24-relief 1.6s ease both}
+#stage[data-comedy=close][data-variant="0"] .toast-inner{animation:tm24-nod 1.3s .4s both}
+#stage[data-comedy=close][data-variant="1"] .character{animation:tm24-startle 1.5s ease both}
+#stage[data-comedy=close][data-variant="1"] .toast-inner{animation:tm24-shimmy 1.5s .4s both}
+#stage[data-comedy=close][data-variant="1"] .tm24-question{animation:tm24-float 1.5s .3s both}
+#stage[data-comedy=close][data-variant="2"] .character{animation:tm24-relief 1.8s both}
+#stage[data-comedy=close][data-variant="2"] .toast-inner{animation:tm24-proud 1.5s .3s both}
+#stage[data-comedy=close][data-variant="2"] .toast-wink{animation:v9-wink .48s .7s 2}
+#stage[data-comedy=close] .comic-confetti{animation:none;opacity:0}
+#stage[data-comedy=early][data-variant="1"] .character{animation:tm24-sag 1.9s ease both}
+#stage[data-comedy=early][data-variant="1"] .toast-inner{animation:tm24-sag 1.5s .4s both}
+#stage[data-comedy=early][data-variant="1"] .toast-tears{animation:none;opacity:0}
+#stage[data-comedy=early][data-variant="2"] .character{animation:tm24-startle 1.8s both}
+#stage[data-comedy=early][data-variant="2"] .toast-inner{animation:tm24-shimmy 1.6s .4s both}
+#stage[data-comedy=early][data-variant="2"] .tm24-question{animation:tm24-float 1.5s .5s both}
+#stage[data-comedy=burnt][data-variant="1"] .character{animation:tm24-cough 1.9s ease both}
+#stage[data-comedy=burnt][data-variant="1"] .toast-inner{animation:tm24-cough 1.6s .3s both}
+#stage[data-comedy=burnt][data-variant="1"] .tm24-soot{animation:tm24-float 1.4s .6s both}
+#stage[data-comedy=burnt][data-variant="2"] .character{animation:tm24-startle 1.8s ease both}
+#stage[data-comedy=burnt][data-variant="2"] .toast-inner{animation:tm24-sag 1.6s .35s both}
+#stage[data-comedy=burnt][data-variant="2"] .tm24-stars{animation:tm24-float 1.5s .4s both}
+@keyframes tm24-shimmy{0%,100%{transform:none}20%,65%{transform:rotate(-9deg) scale(.96,1.04)}40%,82%{transform:rotate(9deg) scale(1.04,.96)}}
+@keyframes tm24-dance{0%,100%{transform:none}20%,65%{transform:rotate(-4deg) translateY(-4px)}40%,82%{transform:rotate(4deg) translateY(-4px)}}
+@keyframes tm24-doublehop{0%,100%{transform:none}18%,60%{transform:translateY(-13px) scale(.97,1.04)}36%,78%{transform:scale(1.04,.94)}}
+@keyframes tm24-proud{0%,100%{transform:none}35%,72%{transform:scale(1.07,1.09) rotate(5deg)}}
+@keyframes tm24-blink{0%,100%{scale:1}50%{scale:1 .1}}
+@keyframes tm24-nod{0%,100%{transform:none}30%,75%{transform:translateY(5px) rotate(5deg)}50%{transform:translateY(-4px) rotate(-3deg)}}
+@keyframes tm24-relief{0%,100%{transform:none}25%{transform:scale(.97,1.04)}55%{transform:scale(1.035,.95)}}
+@keyframes tm24-startle{0%,100%{transform:none}23%{transform:translateY(-9px) rotate(-5deg)}50%{transform:rotate(3deg)}72%{transform:rotate(-2deg)}}
+@keyframes tm24-sag{0%,100%{transform:none}35%,75%{transform:scale(1.035,.92) rotate(-4deg)}}
+@keyframes tm24-cough{0%,100%{transform:none}20%,55%{transform:scale(1.06,.91) rotate(-5deg)}35%,72%{transform:scale(.97,1.05) rotate(4deg)}}
+@keyframes tm24-float{0%,100%{opacity:0;transform:translateY(4px) scale(.75)}25%,65%{opacity:1;transform:translateY(-8px) scale(1)}85%{opacity:.6;transform:translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){#stage[data-comedy] .character,#stage[data-comedy] .toast-inner,#stage[data-comedy] .eyes,#stage[data-comedy] .toast-wink,#stage[data-comedy] .tm24-fx{animation:none!important}}
+

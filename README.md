@@ -1,10 +1,7 @@
-# OneTryPlanet – Game Lab V012
+# OneTryPlanet – Game Lab V024
 
-One day. One try. One planet.
+Jeden repozitář, samostatné složky her. `index.html` je společná úvodní stránka; `shared/` obsahuje sdílené styly, překlady, zvuk a načítání. `games/toast-master/` a `games/hungry-dogs/` mají vlastní scénu, styly a logiku. Navigace je zatím kompatibilní se stávajícím Game Labem a je v toast-master/game.js.
 
-Schválená hra Toast Master V012, pouze přejmenovaná značka a slogan. Ostatní tři hry jsou v plánu.
+Nahraj obsah ZIP přímo do kořene repozitáře, včetně složek. GitHub Pages: main / (root). Offline použití: samostatný OneTryPlanet_V024_offline.html.
 
-## GitHub Pages
-Nahrajte index.html, README.md a .nojekyll do kořene repozitáře. Settings → Pages → Deploy from a branch → main → / (root) → Save.
-
-Samostatný index.html funguje offline. Testovací režim bez databáze, ostrých žebříčků a ochrany proti podvádění.
+Toast Master: 12 variant reakcí; po vypršení času okamžitá prohra, tolerance jen před nulou. Nový klíč lokálního rekordu kvůli změně pravidel. Hungry Dogs V023 beze změny.
