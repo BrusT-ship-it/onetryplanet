@@ -210,3 +210,139 @@
 @keyframes hd23-scratch{from{transform:translateY(0)}to{transform:translateY(-63px) rotate(25deg)}}
 @keyframes hd23-scratchhead{from{transform:rotate(-8deg)}to{transform:rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){#hd-stage .hd-paw,#hd-stage .hd-ear-l,#hd-stage .hd-ear-r{animation:none!important}}
+
+/* V025 vector comedy props, post-result only */
+.gag25-prop{opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center}
+.gag25-bubble{position:absolute;z-index:10;bottom:9px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;background:#fff8e9;color:#533628;border:2px solid #b6895a;border-radius:14px;padding:6px 12px;text-align:center;font-size:clamp(12px,3.8vw,16px);font-weight:850;line-height:1.2;box-shadow:0 3px 8px #56392144;pointer-events:none;animation:g25-bubble .25s ease both}
+.gag25-bubble small:not(:empty){display:block;font-size:9px;color:#96601f;letter-spacing:1px;margin-top:3px}.gag25-bubble small:empty{display:none}
+@keyframes g25-bubble{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
+@keyframes g25-pop{0%{opacity:0;scale:.8}12%,88%{opacity:1;scale:1}100%{opacity:0;scale:.97}}
+@keyframes g25-drop{0%{translate:0 -40px;rotate:-12deg}35%,100%{translate:0 0;rotate:0deg}}
+@keyframes g25-swing{0%,100%{rotate:-13deg}50%{rotate:13deg}}
+@keyframes g25-push{0%,100%{translate:0 -10px}40%,70%{translate:0 19px}}
+@keyframes g25-foam{0%{opacity:0;scale:.2}40%,100%{opacity:1;scale:1}}
+@keyframes g25-truck{0%{translate:-170px 0}50%,100%{translate:0 0}}
+@keyframes g25-angel{0%{translate:0 18px;opacity:0}20%{opacity:1}100%{translate:0 -52px;opacity:1}}
+@keyframes g25-ash{0%{translate:0 0}100%{translate:65px 0;opacity:0}}
+[data-gag]:not([data-gag=""]) .g25-drop{animation:g25-drop .6s ease both;transform-box:fill-box;transform-origin:center}
+
+#hd-stage[data-gag="cheers"] .gag25-prop.g25-cheers{animation:g25-pop 2.45s ease both}
+#hd-stage[data-gag="magnify"] .gag25-prop.g25-magnify{animation:g25-pop 2.45s ease both}
+#hd-stage[data-gag="belly"] .gag25-prop.g25-belly{animation:g25-pop 2.45s ease both}
+#hd-stage[data-gag="fart"] .gag25-prop.g25-fart{animation:g25-pop 2.45s ease both}
+#hd-stage[data-gag="steal"] .gag25-prop.g25-steal{animation:g25-pop 2.45s ease both}
+#hd-stage[data-gag="suitcase"] .gag25-prop.g25-suitcase{animation:g25-pop 2.45s ease both}
+#hd-stage[data-gag="boxing"] .gag25-prop.g25-boxing{animation:g25-pop 2.45s ease both}
+#hd-stage[data-gag="trophy"] .gag25-prop.g25-trophy{animation:g25-pop 2.45s ease both}
+#hd-stage[data-gag="question"] .gag25-prop.g25-question{animation:g25-pop 2.45s ease both}
+#hd-stage{--shortx:107px;--richx:333px;--dir:1}
+#hd-stage[data-gagside=right]{--shortx:333px;--richx:107px;--dir:-1}
+#hd-stage .g25-side{transform:translate(var(--shortx),177px)}#hd-stage .g25-richpos{transform:translate(var(--richx),195px)}
+#hd-stage[data-gag=magnify] .g25-magnifier{animation:g25-inspect 1.7s both}@keyframes g25-inspect{0%,100%{translate:0 0}45%,70%{translate:0 43px}}
+#hd-stage[data-gag=cheers] .g25-clink-l{animation:g25-clink-l 1.6s both}#hd-stage[data-gag=cheers] .g25-clink-r{animation:g25-clink-r 1.6s both}@keyframes g25-clink-l{40%,70%{translate:40px 0;rotate:-10deg}}@keyframes g25-clink-r{40%,70%{translate:-40px 0;rotate:10deg}}
+#hd-stage[data-gag=cheers] .g25-clink-star{animation:g25-clinkstar 1.6s both}@keyframes g25-clinkstar{0%,25%,85%,100%{opacity:0}45%,65%{opacity:1}}
+#hd-stage[data-gag=belly] .g25-belly:not(.gag25-prop){transform-box:fill-box;transform-origin:center;animation:g25-inflate 1.2s both}@keyframes g25-inflate{from{scale:.5}60%,100%{scale:1.18}}
+#hd-stage[data-gag=belly] .g25-collar{animation:g25-snap 1.6s both}@keyframes g25-snap{0%,35%{opacity:1}60%,100%{translate:0 -20px;opacity:0}}
+#hd-stage[data-gag=fart] .g25-gas{animation:g25-gas 2s both}@keyframes g25-gas{0%{scale:.3;opacity:0}30%{opacity:1}90%,100%{translate:calc(-100px * var(--dir)) -35px;scale:1.2;opacity:0}}
+#hd-stage[data-gag=fart] .hd-short .hd-head{filter:hue-rotate(70deg);animation:g25-faint 2.2s both!important}@keyframes g25-faint{0%,25%{transform:none}55%,90%{transform:rotate(-25deg) translateY(20px)}}
+#hd-stage[data-gag=steal] .g25-cookie{transform:translate(var(--shortx),225px);animation:g25-steal 2s both}@keyframes g25-steal{0%,20%{translate:0 0;opacity:1}65%,85%{translate:calc(226px * var(--dir)) -65px;opacity:1}100%{translate:calc(226px * var(--dir)) -65px;opacity:0}}
+#hd-stage[data-gag=steal] .hd-rich .hd-head{animation:hd23-nudge 1.6s both!important}
+#hd-stage[data-gag=suitcase] .g25-case{animation:g25-walkcase 2.2s both}@keyframes g25-walkcase{0%{translate:0 0}100%{translate:calc(-90px * var(--dir)) 45px;rotate:15deg}}
+#hd-stage[data-gag=suitcase] .hd-short{animation:g25-walkdog 2.2s both!important}@keyframes g25-walkdog{0%,20%{translate:0 0}100%{translate:calc(-75px * var(--dir)) 0}}
+#hd-stage[data-gag=boxing] .g25-glove-l,#hd-stage[data-gag=boxing] .g25-glove-r{animation:g25-box .4s 5 alternate;transform-box:fill-box;transform-origin:center}@keyframes g25-box{to{translate:0 -18px;rotate:10deg}}
+
+@media(prefers-reduced-motion:reduce){.gag25-bubble{animation:none}.gag25-prop{animation:none!important}#hd-stage[data-gag="cheers"] .gag25-prop.g25-cheers{opacity:1}#hd-stage[data-gag="magnify"] .gag25-prop.g25-magnify{opacity:1}#hd-stage[data-gag="belly"] .gag25-prop.g25-belly{opacity:1}#hd-stage[data-gag="fart"] .gag25-prop.g25-fart{opacity:1}#hd-stage[data-gag="steal"] .gag25-prop.g25-steal{opacity:1}#hd-stage[data-gag="suitcase"] .gag25-prop.g25-suitcase{opacity:1}#hd-stage[data-gag="boxing"] .gag25-prop.g25-boxing{opacity:1}#hd-stage[data-gag="trophy"] .gag25-prop.g25-trophy{opacity:1}#hd-stage[data-gag="question"] .gag25-prop.g25-question{opacity:1}}
+
+/* V026: staged visual comedy, all animations use the chosen gag's duration. */
+@keyframes v26-prop{0%{opacity:0}7%,94%{opacity:1}100%{opacity:0}}
+[data-gag]:not([data-gag=""]) .gag25-prop{transform-box:view-box;transform-origin:0 0}
+.gag25-bubble{bottom:auto;top:8px;max-width:90%;z-index:5;pointer-events:none;animation:v26-caption var(--gag-dur,3500ms) both}
+@keyframes v26-caption{0%,12%{opacity:0;scale:.92}23%,90%{opacity:1;scale:1}100%{opacity:0}}
+
+#hd-stage[data-gag="cheers"] .gag25-prop.g25-cheers{animation:v26-prop var(--gag-dur) linear both!important}
+#hd-stage[data-gag="magnify"] .gag25-prop.g25-magnify{animation:v26-prop var(--gag-dur) linear both!important}
+#hd-stage[data-gag="belly"] .gag25-prop.g25-belly{animation:v26-prop var(--gag-dur) linear both!important}
+#hd-stage[data-gag="fart"] .gag25-prop.g25-fart{animation:v26-prop var(--gag-dur) linear both!important}
+#hd-stage[data-gag="steal"] .gag25-prop.g25-steal{animation:v26-prop var(--gag-dur) linear both!important}
+#hd-stage[data-gag="suitcase"] .gag25-prop.g25-suitcase{animation:v26-prop var(--gag-dur) linear both!important}
+#hd-stage[data-gag="boxing"] .gag25-prop.g25-boxing{animation:v26-prop var(--gag-dur) linear both!important}
+#hd-stage[data-gag="trophy"] .gag25-prop.g25-trophy{animation:v26-prop var(--gag-dur) linear both!important}
+#hd-stage[data-gag="question"] .gag25-prop.g25-question{animation:v26-prop var(--gag-dur) linear both!important}
+
+#hd-stage .gag25-bubble{top:68px;bottom:auto}
+#hd-stage[data-gag]:not([data-gag=""]) .hd-dog,#hd-stage[data-gag]:not([data-gag=""]) .hd-head,#hd-stage[data-gag]:not([data-gag=""]) .hd-paw{animation:none!important;transform:none}
+#hd-stage[data-gagside=left]{--shortx:107px;--richx:333px;--dir:1}
+#hd-stage[data-gagside=right]{--shortx:333px;--richx:107px;--dir:-1}
+/* Lift actual bowl silhouettes, clink at center, set down. */
+#hd-stage[data-gag=cheers] #hd-bowl-back-l,#hd-stage[data-gag=cheers] #hd-bowl-back-r,#hd-stage[data-gag=cheers] #hd-bowl-fronts,#hd-stage[data-gag=cheers] .hd-bowl-over-body{visibility:hidden}
+#hd-stage[data-gag=cheers] .v26-lift-l{animation:v26-clink-l var(--gag-dur) both}
+#hd-stage[data-gag=cheers] .v26-lift-r{animation:v26-clink-r var(--gag-dur) both}
+@keyframes v26-clink-l{0%,8%,100%{translate:0 0;rotate:0deg}28%{translate:34px -41px}41%,49%{translate:72px -41px}57%{translate:55px -47px}84%{translate:0 0}}
+@keyframes v26-clink-r{0%,8%,100%{translate:0 0;rotate:0deg}28%{translate:-34px -41px}41%,49%{translate:-72px -41px}57%{translate:-55px -47px}84%{translate:0 0}}
+#hd-stage[data-gag=cheers] .hd-left .hd-paw-r{animation:v26-paw-clink-l var(--gag-dur) both!important;transform-origin:42px 119px}
+#hd-stage[data-gag=cheers] .hd-right .hd-paw-l{animation:v26-paw-clink-r var(--gag-dur) both!important;transform-origin:-42px 119px}
+@keyframes v26-paw-clink-l{0%,8%,100%{translate:0 0}28%{translate:5px -32px}41%,49%{translate:38px -41px}57%{translate:22px -45px}84%{translate:0 0}}
+@keyframes v26-paw-clink-r{0%,8%,100%{translate:0 0}28%{translate:-5px -32px}41%,49%{translate:-38px -41px}57%{translate:-22px -45px}84%{translate:0 0}}
+#hd-stage[data-gag=cheers] .g25-clink-star{animation:v26-clinkflash var(--gag-dur) both!important}
+@keyframes v26-clinkflash{0%,38%,60%,100%{opacity:0}43%,50%{opacity:1}}
+/* Look in the bowl through a moving magnifier; ear and gaze follow. */
+#hd-stage[data-gag=magnify] .g25-magnifier{animation:v26-inspect var(--gag-dur) both!important}
+@keyframes v26-inspect{0%{translate:calc(-90px * var(--dir)) 0;opacity:0}20%{translate:0 0;opacity:1}40%{translate:-13px 43px}54%{translate:15px 44px}67%{translate:0 42px}84%{translate:0 -24px;opacity:1}100%{translate:calc(-90px * var(--dir)) 0;opacity:0}}
+#hd-stage[data-gag=magnify][data-gagside=left] .hd-left .hd-head,#hd-stage[data-gag=magnify][data-gagside=right] .hd-right .hd-head{animation:v26-inspect-head var(--gag-dur) both!important;transform-origin:0 40px}
+@keyframes v26-inspect-head{0%,15%,100%{translate:0 0;rotate:0deg}36%{translate:0 26px;rotate:-9deg}56%{translate:0 29px;rotate:8deg}75%{translate:0 0;rotate:-5deg}}
+/* Inflate actual body and snap actual collar, then recover. */
+#hd-stage[data-gag=belly] .g25-belly:not(.gag25-prop){opacity:0;animation:none!important}
+#hd-stage[data-gag=belly][data-gagside=left] .hd-right :is(.v26-body,.v26-belly-base),#hd-stage[data-gag=belly][data-gagside=right] .hd-left :is(.v26-body,.v26-belly-base){transform-box:fill-box;transform-origin:center bottom;animation:v26-inflate-body var(--gag-dur) both!important}
+@keyframes v26-inflate-body{0%,10%,100%{scale:1}35%{scale:1.44 1.15}49%{scale:1.6 1.2}57%{scale:1.23 1.07}66%{scale:1.43 1.1}88%{scale:1.06}}
+#hd-stage[data-gag=belly][data-gagside=left] .hd-right :is(.v26-collar-base,.v26-tag),#hd-stage[data-gag=belly][data-gagside=right] .hd-left :is(.v26-collar-base,.v26-tag){animation:v26-collar-hide var(--gag-dur) both!important}
+@keyframes v26-collar-hide{0%,43%{opacity:1}45%,94%{opacity:0}100%{opacity:1}}
+#hd-stage[data-gag=belly] .g25-richpos .g25-collar{animation:v26-collar-fly var(--gag-dur) both!important}
+@keyframes v26-collar-fly{0%,41%{opacity:0;translate:0 -16px}44%{opacity:1;translate:0 -16px}60%{opacity:1;translate:0 -66px;rotate:35deg}76%,100%{opacity:0;translate:40px 10px;rotate:90deg}}
+/* Stink cloud travels from tail to the other dog; the victim plugs its nose and topples. */
+#hd-stage[data-gag=fart] .g25-richpos{transform:translate(calc(var(--richx) + 52px * var(--dir)),205px)}
+#hd-stage[data-gag=fart] .g25-gas{animation:v26-gas var(--gag-dur) both!important;transform-box:fill-box;transform-origin:left center}
+@keyframes v26-gas{0%,10%{scale:.1;opacity:0}18%{scale:.75;opacity:.9}42%{translate:calc(-145px * var(--dir)) -48px;scale:1}60%{translate:calc(-245px * var(--dir)) -64px;scale:1.1;opacity:.88}92%,100%{translate:calc(-285px * var(--dir)) -110px;scale:1.2;opacity:0}}
+#hd-stage[data-gag=fart] .v26-nose-paw{transform:translate(var(--shortx),150px);animation:v26-plugnose var(--gag-dur) both}
+@keyframes v26-plugnose{0%,40%{opacity:0;translate:0 50px}49%,65%{opacity:1;translate:0 0}75%,100%{opacity:0;translate:0 55px}}
+#hd-stage[data-gag=fart][data-gagside=left] .hd-left .hd-head,#hd-stage[data-gag=fart][data-gagside=right] .hd-right .hd-head{filter:none;animation:v26-faint var(--gag-dur) both!important;transform-origin:0 40px}
+@keyframes v26-faint{0%,36%{filter:none;transform:none}49%,66%{filter:hue-rotate(70deg);transform:rotate(-10deg)}77%,90%{filter:hue-rotate(70deg);transform:rotate(-28deg) translateY(28px)}100%{filter:none;transform:none}}
+/* Cookie is lifted from the other bowl, travels with reaching paw, disappears at mouth. */
+#hd-stage[data-gag=steal] .g25-cookie{animation:v26-cookie var(--gag-dur) both!important}
+@keyframes v26-cookie{0%,20%{translate:0 0;opacity:1}34%{translate:0 -30px}55%{translate:calc(226px * var(--dir)) -78px;opacity:1}65%,100%{translate:calc(226px * var(--dir)) -78px;opacity:0;scale:.2}}
+#hd-stage[data-gag=steal][data-gagside=left] .hd-right .hd-head,#hd-stage[data-gag=steal][data-gagside=right] .hd-left .hd-head{animation:v26-steal-head var(--gag-dur) both!important;transform-origin:0 45px}
+@keyframes v26-steal-head{0%,100%{translate:0 0;rotate:0deg}24%,40%{translate:calc(-35px * var(--dir)) 10px;rotate:calc(-12deg * var(--dir))}55%,70%{translate:0 0;rotate:0deg}76%{translate:0 3px}82%{translate:0 -2px}}
+#hd-stage[data-gag=steal][data-gagside=left] .hd-right .hd-paw-l,#hd-stage[data-gag=steal][data-gagside=right] .hd-left .hd-paw-r{animation:v26-steal-paw var(--gag-dur) both!important}
+@keyframes v26-steal-paw{0%,100%{translate:0 0}25%,35%{translate:calc(-80px * var(--dir)) -18px}55%{translate:0 -80px}70%{translate:0 0}}
+/* Departing dog and case use the same path; paws alternate. */
+#hd-stage[data-gag=suitcase][data-gagside=left] :is(#hd-bowl-back-l,.v26-front-l,.hd-left .hd-bowl-over-body),#hd-stage[data-gag=suitcase][data-gagside=right] :is(#hd-bowl-back-r,.v26-front-r,.hd-right .hd-bowl-over-body){visibility:hidden}
+#hd-stage[data-gag=suitcase][data-gagside=left] .hd-left,#hd-stage[data-gag=suitcase][data-gagside=right] .hd-right{animation:v26-walk var(--gag-dur) linear both!important}
+#hd-stage[data-gag=suitcase] .g25-case{animation:v26-walk var(--gag-dur) linear both!important}
+@keyframes v26-walk{0%,22%{translate:0 0}35%{translate:calc(-30px * var(--dir)) -4px}48%{translate:calc(-65px * var(--dir)) 0}61%{translate:calc(-100px * var(--dir)) -4px}78%,100%{translate:calc(-225px * var(--dir)) 0}}
+#hd-stage[data-gag=suitcase][data-gagside=left] .hd-left .hd-paw,#hd-stage[data-gag=suitcase][data-gagside=right] .hd-right .hd-paw{animation:v26-step .32s 1s 9 alternate!important}
+@keyframes v26-step{to{translate:0 -9px;rotate:8deg}}
+/* Gloves line up with paws; both dogs square up, fake a punch and back away. */
+#hd-stage[data-gag=boxing] .g25-glove-l{animation:v26-box-l var(--gag-dur) both!important}
+#hd-stage[data-gag=boxing] .g25-glove-r{animation:v26-box-r var(--gag-dur) both!important}
+@keyframes v26-box-l{0%{translate:0 45px;opacity:0}18%,30%{translate:0 0;opacity:1}43%{translate:65px -8px;rotate:-15deg}56%{translate:0 0}68%{translate:40px 5px}85%,100%{translate:0 45px;opacity:0}}
+@keyframes v26-box-r{0%{translate:0 45px;opacity:0}18%,43%{translate:0 0;opacity:1}55%{translate:-55px -10px;rotate:15deg}68%{translate:0 0}85%,100%{translate:0 45px;opacity:0}}
+#hd-stage[data-gag=boxing] .hd-left .hd-head{animation:v26-duck-l var(--gag-dur) both!important;transform-origin:0 40px}
+#hd-stage[data-gag=boxing] .hd-right .hd-head{animation:v26-duck-r var(--gag-dur) both!important;transform-origin:0 40px}
+@keyframes v26-duck-l{0%,100%{transform:none}25%{transform:rotate(8deg)}53%{transform:rotate(-12deg) translateY(12px)}70%{transform:rotate(8deg)}}
+@keyframes v26-duck-r{0%,100%{transform:none}25%{transform:rotate(-8deg)}43%{transform:rotate(12deg) translateY(12px)}62%{transform:rotate(-8deg)}}
+#hd-stage[data-gag=trophy] .g25-drop{animation:v26-trophy var(--gag-dur) both!important}
+@keyframes v26-trophy{0%{translate:0 90px;opacity:0}25%{translate:0 15px;opacity:1}42%,70%{translate:0 -22px}100%{translate:0 90px;opacity:0}}
+#hd-stage[data-gag=question] .g25-question>g{animation:v26-question var(--gag-dur) both;transform-box:fill-box;transform-origin:center}
+@keyframes v26-question{0%{scale:.1;opacity:0}25%{scale:1.12;rotate:-8deg;opacity:1}44%{scale:.9;rotate:9deg}65%{scale:1.12;rotate:-8deg}100%{scale:.1;opacity:0}}
+/* Keep animation states legible with reduced motion. */
+@media(prefers-reduced-motion:reduce){#hd-stage[data-gag] .gag25-prop *,#hd-stage[data-gag] .hd-dog,#hd-stage[data-gag] .hd-head,#hd-stage[data-gag] .hd-paw{animation:none!important;translate:none!important;rotate:none!important}#hd-stage[data-gag] .gag25-bubble{animation:none!important}}
+
+#hd-stage[data-gag=suitcase] .g25-side{transform:translate(calc(var(--shortx) - 48px * var(--dir)),228px)}
+#hd-stage[data-departed=left] :is(.hd-left,#hd-bowl-back-l,.v26-front-l),#hd-stage[data-departed=right] :is(.hd-right,#hd-bowl-back-r,.v26-front-r){visibility:hidden!important}
+#hd-stage[data-gag=boxing] .hd-left .hd-paw-r{animation:v26-punch-l var(--gag-dur) both!important}
+#hd-stage[data-gag=boxing] .hd-right .hd-paw-l{animation:v26-punch-r var(--gag-dur) both!important}
+@keyframes v26-punch-l{0%,100%{translate:0 0}18%,30%{translate:-32px -45px}43%{translate:33px -53px}56%{translate:-32px -45px}68%{translate:8px -40px}85%{translate:0 0}}
+@keyframes v26-punch-r{0%,100%{translate:0 0}18%,43%{translate:32px -45px}55%{translate:-23px -55px}68%{translate:32px -45px}85%{translate:0 0}}
+#hd-stage[data-gag=trophy] .hd-left .hd-paw-r,#hd-stage[data-gag=trophy] .hd-right .hd-paw-l{animation:v26-award-paw var(--gag-dur) both!important}
+@keyframes v26-award-paw{0%,100%{translate:0 0}42%,70%{translate:0 -35px}}
+#hd-stage[data-gag=question] .hd-head{animation:v26-inspect-head var(--gag-dur) both!important}
+@media(prefers-reduced-motion:reduce){#hd-stage[data-gag] .hd-paw,#hd-stage[data-gag] .hd-head{animation:none!important}}
