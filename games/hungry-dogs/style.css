@@ -346,3 +346,39 @@
 @keyframes v26-award-paw{0%,100%{translate:0 0}42%,70%{translate:0 -35px}}
 #hd-stage[data-gag=question] .hd-head{animation:v26-inspect-head var(--gag-dur) both!important}
 @media(prefers-reduced-motion:reduce){#hd-stage[data-gag] .hd-paw,#hd-stage[data-gag] .hd-head{animation:none!important}}
+
+/* V028: sitcom expression overlays, independently animated, never alter scoring or the knife. */
+#hd-stage{border:2px solid #494b44;background:#b5d8e0}
+#hd-stage .hd-target{background:#e2d4b8;border-bottom:1px solid #a48d72;padding-bottom:7px}
+#hd-stage .hd-target>div{border:1.5px solid #6d675e}
+#hd-stage .hd-time{background:#fff1d2}
+#hd-stage .hd28-suspicion{opacity:0;pointer-events:none}
+#hd-stage[data-act=react][data-reaction=close] .hd28-suspicion,
+#hd-stage[data-act=react][data-reaction=fail] .hd-short .hd28-suspicion,
+#hd-stage:is([data-gag=magnify],[data-gag=question],[data-gag=steal],[data-gag=suitcase]) .hd-short .hd28-suspicion{opacity:1}
+#hd-stage:is([data-gag=boxing],[data-gag=steal]) .hd28-suspicion{animation:hd28-judgement var(--gag-dur) both}
+@keyframes hd28-judgement{0%,100%{opacity:0}25%,68%{opacity:1}}
+#hd-stage[data-gag=cheers] .hd-tail,#hd-stage[data-gag=trophy] .hd-tail{animation-duration:.16s}
+#hd-stage[data-gag=cheers] .hd-brows,#hd-stage[data-gag=trophy] .hd-brows{animation:hd28-brow .48s .4s 4 alternate}
+#hd-stage[data-gag=belly] .hd-rich .hd-pupils{animation:hd28-belly-look var(--gag-dur) ease both}
+#hd-stage[data-gag=fart] .hd-short .hd-pupils{animation:hd28-smell var(--gag-dur) ease both}
+#hd-stage[data-gag=steal] .hd-rich .hd-pupils{animation:hd28-sneak var(--gag-dur) both}
+#hd-stage[data-gag=suitcase] .hd-rich .hd-brows{animation:hd28-brow .6s .6s 3 alternate}
+#hd-stage[data-gag=question] .hd-pupils{animation:hd28-smell var(--gag-dur) ease both}
+#hd-stage[data-gag=magnify] .hd-short .hd-pupils{animation:hd28-belly-look var(--gag-dur) ease both}
+@keyframes hd28-brow{to{translate:0 -4px;rotate:-5deg}}
+@keyframes hd28-belly-look{0%,100%{translate:0 0}35%,72%{translate:0 6px}}
+@keyframes hd28-smell{0%,100%{translate:0 0}25%,65%{translate:5px -5px}45%,80%{translate:-5px 0}}
+@keyframes hd28-sneak{0%,100%{translate:0 0}20%,50%{translate:-5px -2px}65%,85%{translate:5px 0}}
+#hd-stage .gag25-bubble{position:relative!important;inset:auto!important;left:auto!important;transform:none!important;width:100%;max-width:none;margin:0;border:0;border-top:2px solid #5b5146;border-radius:0;background:#fff0d6;color:#41382f}
+@media(prefers-reduced-motion:reduce){#hd-stage[data-gag] :is(.hd-pupils,.hd-brows,.hd28-suspicion,.hd-tail){animation:none!important}}
+
+/* V029 - hand-inked cel cartoon, re-shaped hound and bulldog. */
+#hd-stage{border:2px solid #494b44;background:#c6b7a0}
+#hd-stage .hd-target{background:#daceac;border-bottom:2px solid #5b5146;padding-bottom:7px}
+#hd-stage .hd-target>div{border:1.5px solid #6f6758;box-shadow:none}
+#hd-stage .hd-blue{background:#c9dfe0;color:#2d626b}
+#hd-stage .hd-red{background:#e8c1ac;color:#8b4e43}
+#hd-stage .hd-time{background:#f7ecd5}
+#hd-stage .hd-time.warning{background:#e6b29a}
+#hd-stage .hd-scene{background:#c6b7a0}

@@ -190,9 +190,11 @@
 #stage[data-gag=truck] .v26-water-dashes{animation:v26-stream .18s linear infinite}
 @keyframes v26-stream{to{stroke-dashoffset:-40}}
 #stage[data-gag=truck] .v26-splash{transform-box:fill-box;transform-origin:center;animation:v26-splash .24s ease-in-out infinite alternate}
-@keyframes v26-splash{to{scale:1.2 .75;rotate:7deg}}
-#stage[data-gag=truck] .v26-puddle{transform-box:fill-box;transform-origin:center;animation:v26-puddle var(--gag-dur) both}
-@keyframes v26-puddle{0%,28%{opacity:0;scale:.1}62%,94%{opacity:.9;scale:1}100%{opacity:0;scale:1.08}}
+@keyframes v26-splash{to{scale:1.09 .87;rotate:5deg}}
+#stage[data-gag=truck] .v27-jet-streak{animation:v26-stream .12s linear infinite}
+#stage[data-gag=truck] .v27-spray-drop{transform-box:view-box;transform-origin:210px 105px;animation:v27-scatter .46s cubic-bezier(.12,.65,.32,1) infinite}
+#stage[data-gag=truck] .v27-spray-drop-alt{animation-delay:-.23s;animation-duration:.46s}
+@keyframes v27-scatter{0%{opacity:0;transform:scale(.18)}18%{opacity:1}72%{opacity:.9}100%{opacity:0;transform:scale(1.25) translateY(3px)}}
 #stage[data-gag=truck] .smoke,#stage[data-gag=extinguish] .smoke,#stage[data-gag=halo] .smoke,#stage[data-gag=broom] .smoke{animation:v26-smokeoff var(--gag-dur) linear both!important}
 @keyframes v26-smokeoff{0%,25%{opacity:.9}55%,100%{opacity:0;transform:translateY(-28px)}}
 #stage[data-cooled]:not([data-cooled=""]) .smoke{animation:none!important;opacity:0!important}
@@ -245,3 +247,60 @@
 #stage[data-gag=sweat] .g25-sweat>g{animation:v26-drip var(--gag-dur) both}
 @keyframes v26-drip{0%{opacity:0;translate:0 -20px}25%{opacity:1}70%{opacity:1;translate:0 38px}100%{opacity:0;translate:0 60px}}
 @media(prefers-reduced-motion:reduce){#stage[data-gag] .gag25-prop *,#stage[data-gag] .character,#stage[data-gag] .toast-inner{animation:none!important}#stage[data-gag] .gag25-bubble{animation:none!important}}
+/* V028 – original motion, new adult-sitcom vector art. Keep the timer and the SVG in the same scene. */
+#stage{background:#daceac;border:2px solid #494b44;min-height:0}
+#stage .scene{display:block;width:100%;height:auto;max-height:none;margin:0;overflow:hidden}
+#stage .display{position:absolute;top:7px;left:50%;transform:translateX(-50%);margin:0;z-index:3;min-width:110px;padding:4px 12px;border:2px solid #53584f;background:#f7ecd5;color:#343a36;box-shadow:0 3px 0 #0002}
+#stage .display span{font-size:clamp(23px,6.3vw,34px);line-height:1.04}
+#stage .display small{font-size:9px}
+#stage:not([data-state="idle"]):not([data-state="visible"]) .display{display:none!important}
+#stage .stage-label{display:none!important}
+#stage .stage-bottom:empty{display:none}
+#stage .gag25-bubble,#hd-stage .gag25-bubble{position:relative;inset:auto;left:auto;transform:none;width:100%;max-width:none;box-sizing:border-box;margin:0;border:0;border-top:2px solid #5b5146;border-radius:0;padding:8px 10px;background:#fff0d6;color:#41382f;min-height:39px;font-size:13px;font-weight:800;animation:v26-caption var(--gag-dur,3500ms) both;z-index:3;pointer-events:none}
+#stage[data-state=idle] .bread{transform:translateY(132px)}
+#stage[data-state=burnt] .crust:not(.toast-depth){stroke:#24282b;stroke-width:2.6}
+#stage[data-state=burnt] .crumb{fill:#4c4544}
+#stage[data-state=burnt] .toast-pores{opacity:.42}
+#stage[data-state=burnt] .face,#stage[data-state=burnt] .sadface,#stage[data-state=burnt] .toaster-shock{opacity:0!important;animation:none!important}
+.hybrid-toaster-reaction{display:none}
+#stage[data-state=burnt] .hybrid-toaster-reaction{display:inline}
+.hybrid-toast-squint,.hybrid-toast-after,.hybrid-wet,.hybrid-toaster-spray,.hybrid-toaster-after{opacity:0}
+#stage[data-gag=truck] .hybrid-toast-look,#stage[data-gag=truck] .hybrid-toaster-look{animation:hybrid-look var(--gag-dur) step-end both}
+#stage[data-gag=truck] .hybrid-toast-squint,#stage[data-gag=truck] .hybrid-toaster-spray{animation:hybrid-squint var(--gag-dur) step-end both}
+#stage[data-gag=truck] .hybrid-toast-after,#stage[data-gag=truck] .hybrid-toaster-after{animation:hybrid-after var(--gag-dur) step-end both}
+#stage[data-gag=truck] .hybrid-wet{animation:hybrid-wet var(--gag-dur) ease both}
+#stage[data-cooled=truck] .hybrid-toast-look,#stage[data-cooled=truck] .hybrid-toaster-look{opacity:0}
+#stage[data-cooled=truck] .hybrid-toast-after,#stage[data-cooled=truck] .hybrid-toaster-after,#stage[data-cooled=truck] .hybrid-wet{opacity:1}
+#stage[data-gag=truck] .hybrid-toast-pupils,#stage[data-gag=truck] .hybrid-toaster-pupils{animation:hybrid-follow var(--gag-dur) linear both}
+@keyframes hybrid-follow{0%{translate:0 0}25%,65%{translate:-3px 0}100%{translate:7px 0}}
+@keyframes hybrid-look{0%{opacity:1}28%,100%{opacity:0}}
+@keyframes hybrid-squint{0%{opacity:0}28%{opacity:1}65%,100%{opacity:0}}
+@keyframes hybrid-after{0%{opacity:0}65%,100%{opacity:1}}
+@keyframes hybrid-wet{0%,30%{opacity:0}62%,100%{opacity:1}}
+
+/* Other burnt gag reactions use the same timed expression rig as the fire brigade. */
+#stage[data-gag=extinguish] .hybrid-toast-look,#stage[data-gag=extinguish] .hybrid-toaster-look{animation:hybrid-look var(--gag-dur) step-end both}
+#stage[data-gag=extinguish] .hybrid-toast-squint,#stage[data-gag=extinguish] .hybrid-toaster-spray{animation:hybrid-squint var(--gag-dur) step-end both}
+#stage[data-gag=extinguish] .hybrid-toast-after,#stage[data-gag=extinguish] .hybrid-toaster-after{animation:hybrid-after var(--gag-dur) step-end both}
+#stage:is([data-cooled=extinguish],[data-cooled=broom]) :is(.hybrid-toast-look,.hybrid-toaster-look){opacity:0}
+#stage:is([data-cooled=extinguish],[data-cooled=broom]) :is(.hybrid-toast-after,.hybrid-toaster-after){opacity:1}
+#stage[data-gag=broom] .hybrid-toast-pupils,#stage[data-gag=broom] .hybrid-toaster-pupils{animation:tm28-watch-sweep var(--gag-dur) ease both}
+@keyframes tm28-watch-sweep{0%,100%{translate:0 0}30%,68%{translate:5px 5px}45%{translate:-3px 3px}}
+#stage[data-gag=shade] .toast-grin{animation:tm28-smug 1s .35s 2 ease both}
+#stage[data-gag=blush] .bread-frown{animation:tm28-embarrass .8s .2s 3 alternate;transform-origin:207px 91px}
+#stage[data-gag=fan] .toast-inner{animation:tm28-wind var(--gag-dur) ease both!important}
+#stage[data-gag=spark] .toast-grin{animation:tm28-smug .7s .3s 3 alternate}
+#stage[data-gag=sweat] .eyes{animation:tm24-blink .22s .9s 2 alternate}
+@keyframes tm28-smug{0%,100%{scale:1}50%{scale:1.14 1.08}}
+@keyframes tm28-embarrass{0%,100%{rotate:0deg}50%{rotate:-5deg}}
+@keyframes tm28-wind{0%,100%{rotate:0deg}25%,75%{rotate:-4deg}40%,60%{rotate:2deg}}
+@media(prefers-reduced-motion:reduce){#stage[data-gag] :is(.hybrid-toast-look,.hybrid-toaster-look,.hybrid-toast-squint,.hybrid-toaster-spray,.hybrid-toast-after,.hybrid-toaster-after,.hybrid-wet){animation:none!important}}
+
+/* V029 - actual approved sitcom scene. Not a recolouring of the previous toaster. */
+#stage .scene{max-height:none;aspect-ratio:4/3;width:100%;margin:0;display:block}
+#stage #s29-scene{overflow:hidden}
+#stage [id^="s29-"]{pointer-events:none}
+#stage #s29-truck,#stage #s29-water,#stage #s29-smoke,#stage #s29-steam{opacity:0}
+#stage #s29-truck[style],#stage #s29-water[style],#stage #s29-smoke[style],#stage #s29-steam[style]{will-change:opacity}
+#stage[data-gag=shade] .g25-drop{transform-origin:211px 77px}
+#stage[data-gag=fan] .g25-fan:not(.gag25-prop){transform-box:fill-box;transform-origin:50% 85%}
